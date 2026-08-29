@@ -1,0 +1,36 @@
+{
+  "name": "offline-pos",
+  "version": "1.0.0",
+  "description": "Offline-first Point of Sale system",
+  "main": "main.js",
+  "author": "Offline POS",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "dexie": "^4.0.8",
+    "bootstrap": "^5.3.3",
+    "chart.js": "^4.4.4",
+    "papaparse": "^5.4.1",
+    "bootstrap-icons": "^1.11.3"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.offlinepos.app",
+    "productName": "Offline POS",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": { "target": "dmg" },
+    "win": { "target": "nsis" },
+    "linux": { "target": "AppImage" }
+  }
+}

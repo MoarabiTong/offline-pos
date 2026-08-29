@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;" />
+<title>Offline POS</title>
+<link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <i class="bi bi-shop"></i>
+      <span>Offline POS</span>
+    </div>
+    <ul class="nav flex-column sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="pos"><i class="bi bi-cash-coin"></i> Cash Sale</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="credit"><i class="bi bi-credit-card"></i> Credit Sales</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="sales-order"><i class="bi bi-file-earmark-text"></i> Sales Order</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="customers"><i class="bi bi-people"></i> Customers</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="suppliers"><i class="bi bi-truck"></i> Suppliers</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="stock"><i class="bi bi-box-seam"></i> Stock List</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="sales-graph"><i class="bi bi-graph-up"></i> Sales Graph</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="till"><i class="bi bi-cash-stack"></i> Till Enquiry</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="sales"><i class="bi bi-receipt"></i> Sales History</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-route="settings"><i class="bi bi-gear"></i> Settings</a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <span id="offline-indicator"><i class="bi bi-wifi-off"></i> Offline Mode</span>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div id="view-dashboard" class="view"></div>
+    <div id="view-pos" class="view d-none"></div>
+    <div id="view-credit" class="view d-none"></div>
+    <div id="view-sales-order" class="view d-none"></div>
+    <div id="view-customers" class="view d-none"></div>
+    <div id="view-suppliers" class="view d-none"></div>
+    <div id="view-stock" class="view d-none"></div>
+    <div id="view-sales-graph" class="view d-none"></div>
+    <div id="view-till" class="view d-none"></div>
+    <div id="view-sales" class="view d-none"></div>
+    <div id="view-settings" class="view d-none"></div>
+  </main>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" style="z-index:1080"></div>
+
+<div class="modal fade" id="confirm-modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">Are you sure?</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-modal-btn" data-bs-dismiss="modal">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../node_modules/dexie/dist/dexie.js"></script>
+<script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+<script src="../node_modules/papaparse/papaparse.min.js"></script>
+
+<script src="js/db.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/cart-shared.js"></script>
+<script src="js/stock.js"></script>
+<script src="js/suppliers.js"></script>
+<script src="js/customers.js"></script>
+<script src="js/receipt.js"></script>
+<script src="js/pos.js"></script>
+<script src="js/credit.js"></script>
+<script src="js/sales-order.js"></script>
+<script src="js/sales-graph.js"></script>
+<script src="js/till.js"></script>
+<script src="js/sales.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+:root {
+  --sidebar-width: 220px;
+  --brand-color: #2c3e50;
+  --accent-color: #2563eb;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f6f9;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--brand-color);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.5rem 1.25rem 1.5rem;
+}
+
+.sidebar-nav {
+  flex: 1;
+}
+
+.sidebar-nav .nav-link {
+  color: rgba(255,255,255,0.75);
+  padding: 0.85rem 1.25rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-left: 4px solid transparent;
+}
+
+.sidebar-nav .nav-link i {
+  font-size: 1.15rem;
+}
+
+.sidebar-nav .nav-link:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+.sidebar-nav .nav-link.active {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border-left-color: var(--accent-color);
+}
+
+.sidebar-footer {
+  padding: 1rem 1.25rem;
+  font-size: 0.85rem;
+  color: #a3e635;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.view {
+  min-height: 100%;
+}
+
+.stat-card {
+  border-radius: 0.75rem;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.stat-card .stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.stat-card .stat-label {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.product-card {
+  cursor: pointer;
+  border-radius: 0.6rem;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  user-select: none;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-card.out-of-stock {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.product-card .price {
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.pos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 1rem;
+  height: calc(100vh - 3rem);
+}
+
+.pos-products-panel, .pos-cart-panel {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pos-products-grid {
+  overflow-y: auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.pos-cart-items {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.btn-touch {
+  padding: 0.75rem 1.25rem;
+  font-size: 1.05rem;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  line-height: 1;
+}
+
+.badge-stock {
+  font-size: 0.7rem;
+}
+
+.table-hover-clickable tbody tr {
+  cursor: pointer;
+}
+
+.cart-table {
+  font-size: 0.85rem;
+}
+
+.cart-table th, .cart-table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.line-discount-group {
+  min-width: 130px;
+}
+
+.line-discount-group .line-discount-type {
+  max-width: 55px;
+  flex: 0 0 auto;
+}
+
+.receipt-preview {
+  font-family: 'Courier New', monospace;
+  background: #fff;
+  padding: 1rem;
+  border: 1px dashed #999;
+  max-width: 320px;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-bs-theme="light"] body {
+    background: #f4f6f9;
+  }
+}
