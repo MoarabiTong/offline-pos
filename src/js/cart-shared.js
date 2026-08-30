@@ -12,7 +12,7 @@ const CartShared = (() => {
         <div class="card product-card p-2 text-center ${out ? 'out-of-stock' : ''}" data-id="${p.id}">
           <div class="fw-semibold text-truncate">${Utils.escapeHtml(p.name)}</div>
           <div class="text-muted small">${Utils.escapeHtml(p.barcode || '')}</div>
-          <div class="price">${Utils.money(p.price)}</div>
+          <div class="price price-cell">${Utils.money(p.price)}</div>
           <div class="text-muted small">Stock: ${p.stock_quantity}</div>
         </div>`;
       })
@@ -132,7 +132,7 @@ const CartShared = (() => {
               <button class="btn btn-sm btn-outline-secondary qty-btn btn-qty-inc">+</button>
             </div>
           </td>
-          <td>${Utils.money(item.unit_price)}</td>
+          <td class="price-cell">${Utils.money(item.unit_price)}</td>
           <td>
             <div class="input-group input-group-sm line-discount-group">
               <select class="form-select line-discount-type">
@@ -144,7 +144,7 @@ const CartShared = (() => {
           </td>
           <td>${Utils.money(vatAmount)}</td>
           <td>${Utils.money(item.product.cost || 0)}</td>
-          <td>${Utils.money(lineTaxable + vatAmount)}</td>
+          <td class="price-cell">${Utils.money(lineTaxable + vatAmount)}</td>
           <td><button class="btn btn-sm btn-outline-danger btn-remove-item"><i class="bi bi-x"></i></button></td>
         </tr>`;
       })

@@ -119,6 +119,7 @@ html, body {
 .product-card .price {
   font-weight: 700;
   color: var(--accent-color);
+  font-size: 1.3rem;
 }
 
 .pos-grid {
@@ -179,6 +180,22 @@ html, body {
 .cart-table th, .cart-table td {
   vertical-align: middle;
   white-space: nowrap;
+}
+
+.cart-table .price-cell {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.cart-totals-box .fs-5 {
+  font-size: 1.5rem !important;
+}
+
+.cart-totals-box #cart-total,
+.cart-totals-box #credit-cart-total {
+  font-size: 1.6rem;
+  color: var(--accent-color);
 }
 
 .line-discount-group {

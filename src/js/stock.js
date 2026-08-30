@@ -150,7 +150,7 @@ const StockList = (() => {
 
   async function loadProducts() {
     allProducts = await db.products.toArray();
-    renderTable(allProducts);
+    await renderTable(allProducts);
   }
 
   function filterProducts(query) {

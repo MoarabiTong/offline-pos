@@ -47,7 +47,7 @@ const POS = (() => {
             </table>
           </div>
 
-          <div class="p-3 border-top">
+          <div class="p-3 border-top cart-totals-box">
             <div class="mb-2">
               <label class="form-label small mb-1">Overall Discount</label>
               <div class="input-group input-group-sm">

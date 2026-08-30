@@ -7,18 +7,21 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "test": "node --test"
   },
   "dependencies": {
-    "dexie": "^4.0.8",
     "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
     "chart.js": "^4.4.4",
-    "papaparse": "^5.4.1",
-    "bootstrap-icons": "^1.11.3"
+    "dexie": "^4.0.8",
+    "papaparse": "^5.4.1"
   },
   "devDependencies": {
     "electron": "^44.0.0",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^24.13.3",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^29.1.1"
   },
   "build": {
     "appId": "com.offlinepos.app",
@@ -29,8 +32,14 @@
       "src/**/*",
       "node_modules/**/*"
     ],
-    "mac": { "target": "dmg" },
-    "win": { "target": "nsis" },
-    "linux": { "target": "AppImage" }
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
   }
 }

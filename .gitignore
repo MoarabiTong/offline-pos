@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-windows/
 backups/*.json
 *.log
 .DS_Store
